@@ -1,0 +1,2621 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Python Loops</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background-color: #f8fafc;
+        color: #374151;
+        line-height: 1.7;
+      }
+
+      .container {
+        width: 90%;
+        max-width: 1200px;
+        margin: auto;
+      }
+
+      section {
+        padding: 80px 0;
+      }
+
+      h1,
+      h2,
+      h3 {
+        color: #111827;
+      }
+
+      p {
+        color: #4b5563;
+      }
+
+      /* ---------- NAVBAR ---------- */
+
+      nav {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+
+        background: white;
+
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+      }
+
+      .nav-container {
+        width: 90%;
+        max-width: 1200px;
+
+        margin: auto;
+
+        padding: 18px 0;
+
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        font-size: 24px;
+        font-weight: 700;
+
+        color: #2563eb;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 30px;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+
+        color: #374151;
+
+        font-weight: 500;
+
+        transition: 0.3s;
+      }
+
+      .nav-links a:hover {
+        color: #2563eb;
+      }
+
+      /* ---------- HERO ---------- */
+
+      .hero {
+        min-height: 90vh;
+
+        background: linear-gradient(135deg, #1d4ed8, #2563eb);
+
+        display: flex;
+        align-items: center;
+      }
+
+      .hero-content {
+        display: grid;
+
+        grid-template-columns: 1fr 1fr;
+
+        gap: 50px;
+
+        align-items: center;
+      }
+
+      .hero-text h1 {
+        color: white;
+
+        font-size: 58px;
+
+        margin-bottom: 20px;
+      }
+
+      .hero-text p {
+        color: #e2e8f0;
+
+        font-size: 18px;
+
+        margin-bottom: 30px;
+      }
+
+      .hero-button {
+        display: inline-block;
+
+        padding: 14px 30px;
+
+        border-radius: 8px;
+
+        text-decoration: none;
+
+        background: white;
+
+        color: #2563eb;
+
+        font-weight: 600;
+      }
+
+      .hero-card {
+        background: rgba(255, 255, 255, 0.15);
+
+        backdrop-filter: blur(10px);
+
+        border-radius: 16px;
+
+        padding: 30px;
+      }
+
+      .hero-card pre {
+        background: #0f172a;
+
+        color: #d1fae5;
+
+        padding: 24px;
+
+        border-radius: 10px;
+
+        overflow-x: auto;
+
+        font-size: 15px;
+      }
+
+      /* ---------- SECTION TITLE ---------- */
+
+      .section-title {
+        text-align: center;
+
+        margin-bottom: 50px;
+      }
+
+      .section-title h2 {
+        font-size: 38px;
+
+        margin-bottom: 15px;
+      }
+
+      .section-title p {
+        max-width: 700px;
+
+        margin: auto;
+      }
+
+      /* ---------- INFO BOX ---------- */
+
+      .info-box {
+        background: white;
+
+        padding: 35px;
+
+        border-radius: 14px;
+
+        box-shadow: 0 5px 18px rgba(0, 0, 0, 0.07);
+      }
+
+      /* ---------- CODE BLOCK ---------- */
+
+      .code-box {
+        margin-top: 30px;
+
+        background: #0f172a;
+
+        padding: 25px;
+
+        border-radius: 12px;
+
+        overflow-x: auto;
+      }
+
+      .code-box pre {
+        color: #d1fae5;
+
+        font-size: 15px;
+      }
+
+      /* ---------- GRID ---------- */
+
+      .grid {
+        display: grid;
+
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+
+        gap: 25px;
+      }
+
+      .card {
+        background: white;
+
+        padding: 30px;
+
+        border-radius: 14px;
+
+        box-shadow: 0 5px 18px rgba(0, 0, 0, 0.07);
+
+        transition: 0.3s;
+      }
+
+      .card:hover {
+        transform: translateY(-5px);
+      }
+
+      .card h3 {
+        margin-bottom: 12px;
+
+        color: #1e40af;
+      }
+
+      /* ---------- NOTE ---------- */
+
+      .note {
+        margin-top: 25px;
+
+        background: #eff6ff;
+
+        border-left: 5px solid #2563eb;
+
+        padding: 20px;
+
+        border-radius: 8px;
+      }
+
+      /* ---------- RESPONSIVE ---------- */
+
+      @media (max-width: 900px) {
+        .hero-content {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-text h1 {
+          font-size: 42px;
+        }
+
+        .nav-links {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- NAVIGATION -->
+
+    <nav>
+      <div class="nav-container">
+        <div class="logo">Python Loops</div>
+
+        <div class="nav-links">
+          <a href="#intro">Introduction</a>
+          <a href="#analogy">Analogy</a>
+          <a href="#importance">Importance</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+      <div class="container hero-content">
+        <div class="hero-text">
+          <h1>Python Loops</h1>
+
+          <p>
+            A loop allows a program to execute the same block of code multiple
+            times. Instead of repeating code, programmers write it once and let
+            the computer execute it as many times as required.
+          </p>
+
+          <a href="#intro" class="hero-button"> Start Learning </a>
+        </div>
+
+        <div class="hero-card">
+          <pre>
+for i in range(5):
+
+    print("Hello")
+
+Output
+
+Hello
+Hello
+Hello
+Hello
+Hello
+</pre
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- INTRODUCTION -->
+
+    <section id="intro">
+      <div class="container">
+        <div class="section-title">
+          <h2>Introduction to Loops</h2>
+
+          <p>
+            A loop is a control structure that repeats a block of code multiple
+            times until a condition becomes false or a sequence ends.
+          </p>
+        </div>
+
+        <div class="info-box">
+          <p>
+            Imagine that you want to print the word
+            <strong>"Welcome"</strong> five times. Without loops, you would have
+            to write the same statement repeatedly.
+          </p>
+
+          <div class="code-box">
+            <pre>
+Without loops
+
+print("Welcome")
+print("Welcome")
+print("Welcome")
+print("Welcome")
+print("Welcome")
+
+
+Using a loop
+
+for i in range(5):
+
+    print("Welcome")
+</pre
+            >
+          </div>
+
+          <div class="note">A loop helps us avoid writing repetitive code.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANALOGY -->
+
+    <section id="analogy">
+      <div class="container">
+        <div class="section-title">
+          <h2>Real-World Analogy</h2>
+
+          <p>
+            Consider a factory conveyor belt where every box goes through the
+            same process.
+          </p>
+        </div>
+
+        <div class="info-box">
+          <ol>
+            <li>Pick the box.</li>
+
+            <li>Paint the box.</li>
+
+            <li>Attach a label.</li>
+
+            <li>Send the box forward.</li>
+          </ol>
+
+          <br />
+
+          <p>
+            The process repeats until there are no more boxes left on the
+            conveyor belt. A loop works in exactly the same way.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- IMPORTANCE -->
+
+    <section id="importance">
+      <div class="container">
+        <div class="section-title">
+          <h2>Why Do We Use Loops?</h2>
+
+          <p>
+            Loops simplify programs and reduce the amount of code that
+            developers need to write.
+          </p>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <h3>Avoid Repetition</h3>
+
+            <p>
+              Execute the same instructions multiple times without rewriting
+              code.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Traverse Data</h3>
+
+            <p>Iterate through strings, lists, tuples and dictionaries.</p>
+          </div>
+
+          <div class="card">
+            <h3>Automation</h3>
+
+            <p>
+              Perform repetitive calculations and handle user input efficiently.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Algorithms</h3>
+
+            <p>
+              Searching, sorting and pattern problems depend heavily on loops.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- TYPES OF LOOPS -->
+
+    <section id="types">
+      <div class="container">
+        <div class="section-title">
+          <h2>Types of Loops in Python</h2>
+
+          <p>
+            Python provides two types of loops: the
+            <strong>for loop</strong> and the <strong>while loop</strong>. Both
+            are used to execute a block of code repeatedly, but they are used in
+            different situations.
+          </p>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <h3>For Loop</h3>
+
+            <p>
+              Used when the number of iterations is known in advance or when
+              iterating over a sequence such as a string, list, or range.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>While Loop</h3>
+
+            <p>
+              Used when the number of iterations is unknown and execution
+              depends on a condition.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPARISON -->
+
+    <section id="comparison">
+      <div class="container">
+        <div class="section-title">
+          <h2>For Loop vs While Loop</h2>
+        </div>
+
+        <div class="info-box">
+          <table style="width: 100%; border-collapse: collapse">
+            <tr style="background: #eff6ff">
+              <th style="padding: 15px; text-align: left">For Loop</th>
+
+              <th style="padding: 15px; text-align: left">While Loop</th>
+            </tr>
+
+            <tr>
+              <td style="padding: 15px; border-top: 1px solid #ddd">
+                Used when the number of iterations is known.
+              </td>
+
+              <td style="padding: 15px; border-top: 1px solid #ddd">
+                Used when the number of iterations is unknown.
+              </td>
+            </tr>
+
+            <tr>
+              <td style="padding: 15px; border-top: 1px solid #ddd">
+                Iterates over a sequence.
+              </td>
+
+              <td style="padding: 15px; border-top: 1px solid #ddd">
+                Repeats while a condition is true.
+              </td>
+            </tr>
+
+            <tr>
+              <td style="padding: 15px; border-top: 1px solid #ddd">
+                Easier to read and write.
+              </td>
+
+              <td style="padding: 15px; border-top: 1px solid #ddd">
+                Requires manual updates.
+              </td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOR LOOP -->
+
+    <section id="for-loop">
+      <div class="container">
+        <div class="section-title">
+          <h2>The For Loop</h2>
+
+          <p>
+            The <strong>for loop</strong> is used to iterate over a sequence
+            such as a string, list, tuple, or range.
+          </p>
+        </div>
+
+        <div class="info-box">
+          <h3>Syntax</h3>
+
+          <div class="code-box">
+            <pre>
+for variable in iterable:
+
+    statement_1
+
+    statement_2
+</pre
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PARTS OF FOR LOOP -->
+
+    <section id="parts">
+      <div class="container">
+        <div class="section-title">
+          <h2>Parts of a For Loop</h2>
+        </div>
+
+        <div class="info-box">
+          <table style="width: 100%; border-collapse: collapse">
+            <tr style="background: #eff6ff">
+              <th style="padding: 15px; text-align: left">Part</th>
+
+              <th style="padding: 15px; text-align: left">Meaning</th>
+            </tr>
+
+            <tr>
+              <td style="padding: 15px; border-top: 1px solid #ddd">
+                variable
+              </td>
+
+              <td style="padding: 15px; border-top: 1px solid #ddd">
+                Receives one value at a time.
+              </td>
+            </tr>
+
+            <tr>
+              <td style="padding: 15px; border-top: 1px solid #ddd">
+                iterable
+              </td>
+
+              <td style="padding: 15px; border-top: 1px solid #ddd">
+                The collection being traversed.
+              </td>
+            </tr>
+
+            <tr>
+              <td style="padding: 15px; border-top: 1px solid #ddd">body</td>
+
+              <td style="padding: 15px; border-top: 1px solid #ddd">
+                Code executed during each iteration.
+              </td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXECUTION FLOW -->
+
+    <section id="flow">
+      <div class="container">
+        <div class="section-title">
+          <h2>Execution Flow</h2>
+
+          <p>
+            The loop repeats until there are no more elements left in the
+            iterable.
+          </p>
+        </div>
+
+        <div class="info-box">
+          <div style="text-align: center; line-height: 2.5">
+            <div class="card" style="margin-bottom: 20px">Start</div>
+
+            ↓
+
+            <div class="card" style="margin-bottom: 20px">Get the sequence</div>
+
+            ↓
+
+            <div class="card" style="margin-bottom: 20px">
+              Are there more elements?
+            </div>
+
+            ↓
+
+            <div class="card" style="margin-bottom: 20px">
+              Assign value to variable
+            </div>
+
+            ↓
+
+            <div class="card" style="margin-bottom: 20px">
+              Execute loop body
+            </div>
+
+            ↓
+
+            <div class="card">End</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXAMPLES -->
+
+    <section id="examples">
+      <div class="container">
+        <div class="section-title">
+          <h2>Examples</h2>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <h3>Iterating Over a List</h3>
+
+            <div class="code-box">
+              <pre>
+fruits = ["Apple",
+          "Mango",
+          "Orange"]
+
+for fruit in fruits:
+
+    print(fruit)
+</pre
+              >
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Iterating Over a String</h3>
+
+            <div class="code-box">
+              <pre>
+for ch in "Python":
+
+    print(ch)
+</pre
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- RANGE SECTION -->
+
+    <section id="range">
+      <div class="container">
+        <div class="section-title">
+          <h2>The range() Function</h2>
+
+          <p>
+            The <strong>range()</strong> function generates a sequence of
+            numbers. It is commonly used with the <strong>for loop</strong> to
+            control the number of iterations.
+          </p>
+        </div>
+
+        <div class="info-box">
+          <p>
+            The <strong>range()</strong> function can be used in three different
+            ways:
+          </p>
+
+          <br />
+
+          <ul style="padding-left: 20px">
+            <li>range(stop)</li>
+
+            <li>range(start, stop)</li>
+
+            <li>range(start, stop, step)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- RANGE(STOP) -->
+
+    <section>
+      <div class="container">
+        <div class="section-title">
+          <h2>range(stop)</h2>
+
+          <p>
+            When only one argument is provided, the sequence starts from
+            <strong>0</strong> and ends before the stop value.
+          </p>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <h3>Syntax</h3>
+
+            <div class="code-box">
+              <pre>
+range(stop)
+</pre
+              >
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Example</h3>
+
+            <div class="code-box">
+              <pre>
+for i in range(5):
+
+    print(i)
+</pre
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="note">Output: 0 1 2 3 4</div>
+      </div>
+    </section>
+
+    <!-- RANGE START STOP -->
+
+    <section>
+      <div class="container">
+        <div class="section-title">
+          <h2>range(start, stop)</h2>
+
+          <p>
+            The sequence starts from the specified start value and ends before
+            the stop value.
+          </p>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <h3>Syntax</h3>
+
+            <div class="code-box">
+              <pre>
+range(start, stop)
+</pre
+              >
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Example</h3>
+
+            <div class="code-box">
+              <pre>
+for i in range(2, 8):
+
+    print(i)
+</pre
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="note">Output: 2 3 4 5 6 7</div>
+      </div>
+    </section>
+
+    <!-- RANGE START STOP STEP -->
+
+    <section>
+      <div class="container">
+        <div class="section-title">
+          <h2>range(start, stop, step)</h2>
+
+          <p>
+            The step value determines how much the number increases or decreases
+            after each iteration.
+          </p>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <h3>Positive Step</h3>
+
+            <div class="code-box">
+              <pre>
+for i in range(0, 10, 2):
+
+    print(i)
+</pre
+              >
+            </div>
+
+            <br />
+
+            <p>Output: 0 2 4 6 8</p>
+          </div>
+
+          <div class="card">
+            <h3>Negative Step</h3>
+
+            <div class="code-box">
+              <pre>
+for i in range(10, 0, -2):
+
+    print(i)
+</pre
+              >
+            </div>
+
+            <br />
+
+            <p>Output: 10 8 6 4 2</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISUAL REPRESENTATION -->
+
+    <section>
+      <div class="container">
+        <div class="section-title">
+          <h2>Visualizing range()</h2>
+
+          <p>
+            Understanding the start, stop and step values becomes easier when
+            viewed visually.
+          </p>
+        </div>
+
+        <div class="info-box">
+          <h3>range(1, 6)</h3>
+
+          <br />
+
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              flex-wrap: wrap;
+              gap: 10px;
+            "
+          >
+            <div class="card">1</div>
+
+            <div class="card">2</div>
+
+            <div class="card">3</div>
+
+            <div class="card">4</div>
+
+            <div class="card">5</div>
+          </div>
+
+          <br />
+
+          <p>The stop value (6) is not included in the sequence.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMMON MISTAKES -->
+
+    <section>
+      <div class="container">
+        <div class="section-title">
+          <h2>Common Mistakes</h2>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <h3>Mistake 1</h3>
+
+            <p>Assuming that the stop value is included.</p>
+          </div>
+
+          <div class="card">
+            <h3>Mistake 2</h3>
+
+            <p>Using a positive step for counting backwards.</p>
+          </div>
+
+          <div class="card">
+            <h3>Mistake 3</h3>
+
+            <p>Forgetting to provide a negative step for countdowns.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRACTICE -->
+
+    <section id="practice-range">
+      <div class="container">
+        <div class="section-title">
+          <h2>Practice Questions</h2>
+        </div>
+
+        <div class="info-box">
+          <ol style="padding-left: 20px">
+            <li>Print numbers from 1 to 20.</li>
+
+            <li>Print all even numbers from 0 to 50.</li>
+
+            <li>Print all odd numbers from 1 to 25.</li>
+
+            <li>Print numbers from 100 to 0 in reverse order.</li>
+
+            <li>Print multiples of 5 between 0 and 100.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+    <!-- WHILE LOOP -->
+
+    <section id="while-loop">
+      <div class="container">
+        <div class="section-title">
+          <h2>The While Loop</h2>
+
+          <p>
+            The <strong>while loop</strong> repeatedly executes a block of code
+            as long as a condition remains true.
+          </p>
+        </div>
+
+        <div class="info-box">
+          <h3>Syntax</h3>
+
+          <div class="code-box">
+            <pre>
+while condition:
+
+    statement_1
+
+    statement_2
+</pre
+            >
+          </div>
+
+          <div class="note">
+            The condition is checked before every iteration.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW WHILE LOOP WORKS -->
+
+    <section id="while-flow">
+      <div class="container">
+        <div class="section-title">
+          <h2>How Does a While Loop Work?</h2>
+
+          <p>The loop keeps executing until the condition becomes false.</p>
+        </div>
+
+        <div class="info-box">
+          <div style="text-align: center; line-height: 2.5">
+            <div class="card" style="margin-bottom: 20px">Start</div>
+
+            ↓
+
+            <div class="card" style="margin-bottom: 20px">Check Condition</div>
+
+            ↓
+
+            <div class="card" style="margin-bottom: 20px">
+              Condition is True?
+            </div>
+
+            ↓
+
+            <div class="card" style="margin-bottom: 20px">
+              Execute Loop Body
+            </div>
+
+            ↓
+
+            <div class="card" style="margin-bottom: 20px">Update Variable</div>
+
+            ↓
+
+            <div class="card">Repeat</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BASIC EXAMPLE -->
+
+    <section>
+      <div class="container">
+        <div class="section-title">
+          <h2>Example: Counting from 1 to 5</h2>
+        </div>
+
+        <div class="info-box">
+          <div class="code-box">
+            <pre>
+count = 1
+
+while count <= 5:
+
+    print(count)
+
+    count += 1
+</pre
+            >
+          </div>
+
+          <div class="note">Output: 1 2 3 4 5</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP BY STEP -->
+
+    <section>
+      <div class="container">
+        <div class="section-title">
+          <h2>Step-by-Step Execution</h2>
+        </div>
+
+        <div class="info-box">
+          <table style="width: 100%; border-collapse: collapse">
+            <tr style="background: #eff6ff">
+              <th style="padding: 15px">Iteration</th>
+
+              <th style="padding: 15px">count</th>
+
+              <th style="padding: 15px">Condition</th>
+
+              <th style="padding: 15px">Output</th>
+            </tr>
+
+            <tr>
+              <td style="padding: 15px; border-top: 1px solid #ddd">1</td>
+
+              <td style="padding: 15px; border-top: 1px solid #ddd">1</td>
+
+              <td style="padding: 15px; border-top: 1px solid #ddd">True</td>
+
+              <td style="padding: 15px; border-top: 1px solid #ddd">1</td>
+            </tr>
+
+            <tr>
+              <td style="padding: 15px; border-top: 1px solid #ddd">2</td>
+
+              <td style="padding: 15px; border-top: 1px solid #ddd">2</td>
+
+              <td style="padding: 15px; border-top: 1px solid #ddd">True</td>
+
+              <td style="padding: 15px; border-top: 1px solid #ddd">2</td>
+            </tr>
+
+            <tr>
+              <td style="padding: 15px; border-top: 1px solid #ddd">3</td>
+
+              <td style="padding: 15px; border-top: 1px solid #ddd">3</td>
+
+              <td style="padding: 15px; border-top: 1px solid #ddd">True</td>
+
+              <td style="padding: 15px; border-top: 1px solid #ddd">3</td>
+            </tr>
+
+            <tr>
+              <td style="padding: 15px; border-top: 1px solid #ddd">4</td>
+
+              <td style="padding: 15px; border-top: 1px solid #ddd">4</td>
+
+              <td style="padding: 15px; border-top: 1px solid #ddd">True</td>
+
+              <td style="padding: 15px; border-top: 1px solid #ddd">4</td>
+            </tr>
+
+            <tr>
+              <td style="padding: 15px; border-top: 1px solid #ddd">5</td>
+
+              <td style="padding: 15px; border-top: 1px solid #ddd">5</td>
+
+              <td style="padding: 15px; border-top: 1px solid #ddd">True</td>
+
+              <td style="padding: 15px; border-top: 1px solid #ddd">5</td>
+            </tr>
+
+            <tr>
+              <td style="padding: 15px; border-top: 1px solid #ddd">6</td>
+
+              <td style="padding: 15px; border-top: 1px solid #ddd">6</td>
+
+              <td style="padding: 15px; border-top: 1px solid #ddd">False</td>
+
+              <td style="padding: 15px; border-top: 1px solid #ddd">
+                Loop Stops
+              </td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- USER INPUT -->
+
+    <section>
+      <div class="container">
+        <div class="section-title">
+          <h2>Example: User Input</h2>
+
+          <p>The loop continues until the user enters the correct password.</p>
+        </div>
+
+        <div class="info-box">
+          <div class="code-box">
+            <pre>
+password = ""
+
+while password != "python":
+
+    password = input(
+        "Enter password: "
+    )
+
+print("Welcome")
+</pre
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INFINITE LOOP -->
+
+    <section id="infinite-loop">
+      <div class="container">
+        <div class="section-title">
+          <h2>Infinite Loops</h2>
+        </div>
+
+        <div class="info-box">
+          <p>An infinite loop occurs when the condition never becomes false.</p>
+
+          <div class="code-box">
+            <pre>
+x = 1
+
+while x > 0:
+
+    print(x)
+</pre
+            >
+          </div>
+
+          <div class="note">
+            The value of <strong>x</strong> never changes, so the loop runs
+            forever.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CORRECT VERSION -->
+
+    <section>
+      <div class="container">
+        <div class="section-title">
+          <h2>Avoiding Infinite Loops</h2>
+        </div>
+
+        <div class="info-box">
+          <div class="code-box">
+            <pre>
+x = 1
+
+while x <= 5:
+
+    print(x)
+
+    x += 1
+</pre
+            >
+          </div>
+
+          <div class="note">
+            Always update the variable that controls the loop.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHILE TRUE -->
+
+    <section id="while-true">
+      <div class="container">
+        <div class="section-title">
+          <h2>The while True Pattern</h2>
+
+          <p>
+            Sometimes, programmers intentionally create an infinite loop and use
+            <strong>break</strong> to exit.
+          </p>
+        </div>
+
+        <div class="info-box">
+          <div class="code-box">
+            <pre>
+while True:
+
+    command = input(
+        "Enter command: "
+    )
+
+    if command == "quit":
+
+        break
+
+    print(command)
+</pre
+            >
+          </div>
+
+          <div class="note">
+            This pattern is commonly used in games, menus and servers.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRACTICE QUESTIONS -->
+
+    <section id="while-practice">
+      <div class="container">
+        <div class="section-title">
+          <h2>Practice Questions</h2>
+        </div>
+
+        <div class="info-box">
+          <ol style="padding-left: 20px">
+            <li>Print numbers from 10 to 1.</li>
+
+            <li>Print all even numbers from 2 to 20.</li>
+
+            <li>Print the multiplication table of 7.</li>
+
+            <li>
+              Keep asking the user for a password until they enter "admin".
+            </li>
+
+            <li>Print all multiples of 5 between 1 and 100.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+    <!-- LOOP CONTROL -->
+
+    <section id="loop-control">
+      <div class="container">
+        <div class="section-title">
+          <h2>Loop Control Statements</h2>
+
+          <p>
+            Python provides special statements that allow us to change the
+            normal execution of a loop.
+          </p>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <h3>break</h3>
+
+            <p>Immediately exits the loop.</p>
+          </div>
+
+          <div class="card">
+            <h3>continue</h3>
+
+            <p>Skips the current iteration and moves to the next one.</p>
+          </div>
+
+          <div class="card">
+            <h3>pass</h3>
+
+            <p>Does nothing and acts as a placeholder.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BREAK -->
+
+    <section id="break">
+      <div class="container">
+        <div class="section-title">
+          <h2>The break Statement</h2>
+
+          <p>
+            The <strong>break</strong> statement immediately terminates the
+            loop.
+          </p>
+        </div>
+
+        <div class="info-box">
+          <div class="code-box">
+            <pre>
+for i in range(10):
+
+    if i == 5:
+
+        break
+
+    print(i)
+</pre
+            >
+          </div>
+
+          <div class="note">Output: 0 1 2 3 4</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BREAK FLOW -->
+
+    <section>
+      <div class="container">
+        <div class="section-title">
+          <h2>How break Works</h2>
+        </div>
+
+        <div class="info-box">
+          <div style="text-align: center; line-height: 2.5">
+            <div class="card" style="margin-bottom: 20px">Iteration 1</div>
+
+            ↓
+
+            <div class="card" style="margin-bottom: 20px">Iteration 2</div>
+
+            ↓
+
+            <div class="card" style="margin-bottom: 20px">break Found</div>
+
+            ↓
+
+            <div class="card">Loop Ends</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTINUE -->
+
+    <section id="continue">
+      <div class="container">
+        <div class="section-title">
+          <h2>The continue Statement</h2>
+
+          <p>
+            The <strong>continue</strong> statement skips the current iteration
+            and moves to the next one.
+          </p>
+        </div>
+
+        <div class="info-box">
+          <div class="code-box">
+            <pre>
+for i in range(6):
+
+    if i % 2 == 0:
+
+        continue
+
+    print(i)
+</pre
+            >
+          </div>
+
+          <div class="note">Output: 1 3 5</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTINUE FLOW -->
+
+    <section>
+      <div class="container">
+        <div class="section-title">
+          <h2>How continue Works</h2>
+        </div>
+
+        <div class="info-box">
+          <div style="text-align: center; line-height: 2.5">
+            <div class="card" style="margin-bottom: 20px">Iteration 1</div>
+
+            ↓
+
+            <div class="card" style="margin-bottom: 20px">continue Found</div>
+
+            ↓
+
+            <div class="card" style="margin-bottom: 20px">
+              Skip Current Iteration
+            </div>
+
+            ↓
+
+            <div class="card">Next Iteration</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PASS -->
+
+    <section id="pass">
+      <div class="container">
+        <div class="section-title">
+          <h2>The pass Statement</h2>
+
+          <p>
+            The <strong>pass</strong> statement does nothing. It is used as a
+            placeholder when code will be added later.
+          </p>
+        </div>
+
+        <div class="info-box">
+          <div class="code-box">
+            <pre>
+for i in range(5):
+
+    pass
+</pre
+            >
+          </div>
+
+          <br />
+
+          <div class="code-box">
+            <pre>
+while True:
+
+    pass
+</pre
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPARISON TABLE -->
+
+    <section id="comparison-control">
+      <div class="container">
+        <div class="section-title">
+          <h2>break vs continue vs pass</h2>
+        </div>
+
+        <div class="info-box">
+          <table style="width: 100%; border-collapse: collapse">
+            <tr style="background: #eff6ff">
+              <th style="padding: 15px">Statement</th>
+
+              <th style="padding: 15px">Effect</th>
+
+              <th style="padding: 15px">Loop Continues?</th>
+            </tr>
+
+            <tr>
+              <td style="padding: 15px; border-top: 1px solid #ddd">break</td>
+
+              <td style="padding: 15px; border-top: 1px solid #ddd">
+                Exits the loop
+              </td>
+
+              <td style="padding: 15px; border-top: 1px solid #ddd">No</td>
+            </tr>
+
+            <tr>
+              <td style="padding: 15px; border-top: 1px solid #ddd">
+                continue
+              </td>
+
+              <td style="padding: 15px; border-top: 1px solid #ddd">
+                Skips current iteration
+              </td>
+
+              <td style="padding: 15px; border-top: 1px solid #ddd">Yes</td>
+            </tr>
+
+            <tr>
+              <td style="padding: 15px; border-top: 1px solid #ddd">pass</td>
+
+              <td style="padding: 15px; border-top: 1px solid #ddd">
+                Does nothing
+              </td>
+
+              <td style="padding: 15px; border-top: 1px solid #ddd">Yes</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- REAL WORLD USE CASES -->
+
+    <section id="use-cases">
+      <div class="container">
+        <div class="section-title">
+          <h2>Real-World Use Cases</h2>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <h3>break</h3>
+
+            <p>Stop searching once the required item is found.</p>
+          </div>
+
+          <div class="card">
+            <h3>continue</h3>
+
+            <p>Skip invalid records while processing data.</p>
+          </div>
+
+          <div class="card">
+            <h3>pass</h3>
+
+            <p>Create empty functions or loops while planning a program.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRACTICE QUESTIONS -->
+
+    <section id="control-practice">
+      <div class="container">
+        <div class="section-title">
+          <h2>Practice Questions</h2>
+        </div>
+
+        <div class="info-box">
+          <ol style="padding-left: 20px">
+            <li>
+              Print numbers from 1 to 20 and stop when the number reaches 12.
+            </li>
+
+            <li>Print all numbers from 1 to 20 except multiples of 3.</li>
+
+            <li>Create an empty loop using <strong>pass</strong>.</li>
+
+            <li>
+              Search for the number 15 in a list and stop once it is found.
+            </li>
+
+            <li>
+              Print all odd numbers between 1 and 50 using
+              <strong>continue</strong>.
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+    <!-- FOR ELSE INTRODUCTION -->
+
+    <section id="for-else-intro">
+      <div class="container">
+        <div class="section-title">
+          <h2>for-else and while-else</h2>
+
+          <p>
+            Python allows us to attach an <strong>else</strong> block to loops.
+            The else block executes only when the loop completes normally
+            without encountering a <strong>break</strong> statement.
+          </p>
+        </div>
+
+        <div class="info-box">
+          <p>The else block is executed only when:</p>
+
+          <br />
+
+          <ul style="padding-left: 20px">
+            <li>The loop finishes all iterations.</li>
+
+            <li>No break statement is executed.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- MENTAL MODEL -->
+
+    <section id="mental-model">
+      <div class="container">
+        <div class="section-title">
+          <h2>How to Think About It</h2>
+        </div>
+
+        <div class="info-box">
+          <p>You can think of it like this:</p>
+
+          <br />
+
+          <div class="code-box">
+            <pre>
+For each item:
+
+    Do some work
+
+If the loop finishes normally:
+
+    Execute else
+</pre
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOR ELSE SYNTAX -->
+
+    <section id="for-else-syntax">
+      <div class="container">
+        <div class="section-title">
+          <h2>for-else Syntax</h2>
+        </div>
+
+        <div class="info-box">
+          <div class="code-box">
+            <pre>
+for item in sequence:
+
+    if condition:
+
+        break
+
+else:
+
+    print("Loop completed")
+</pre
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEARCH EXAMPLE -->
+
+    <section id="search-example">
+      <div class="container">
+        <div class="section-title">
+          <h2>Example: Searching in a List</h2>
+
+          <p>Search for an even number in the list.</p>
+        </div>
+
+        <div class="info-box">
+          <div class="code-box">
+            <pre>
+numbers = [1, 3, 5, 7]
+
+for num in numbers:
+
+    if num % 2 == 0:
+
+        print("Even number found")
+
+        break
+
+else:
+
+    print("No even number found")
+</pre
+            >
+          </div>
+
+          <div class="note">Output: No even number found</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXECUTION FLOW -->
+
+    <section id="for-else-flow">
+      <div class="container">
+        <div class="section-title">
+          <h2>Execution Flow</h2>
+        </div>
+
+        <div class="info-box">
+          <div style="text-align: center; line-height: 2.5">
+            <div class="card" style="margin-bottom: 20px">Start Loop</div>
+
+            ↓
+
+            <div class="card" style="margin-bottom: 20px">
+              Execute Iteration
+            </div>
+
+            ↓
+
+            <div class="card" style="margin-bottom: 20px">
+              Did break execute?
+            </div>
+
+            ↓
+
+            <div class="card" style="margin-bottom: 20px">No</div>
+
+            ↓
+
+            <div class="card">Execute else</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHILE ELSE -->
+
+    <section id="while-else">
+      <div class="container">
+        <div class="section-title">
+          <h2>while-else Syntax</h2>
+        </div>
+
+        <div class="info-box">
+          <div class="code-box">
+            <pre>
+while condition:
+
+    if something:
+
+        break
+
+else:
+
+    print("Loop completed")
+</pre
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOGIN EXAMPLE -->
+
+    <section id="login-example">
+      <div class="container">
+        <div class="section-title">
+          <h2>Example: Login Attempts</h2>
+
+          <p>The user gets only three attempts.</p>
+        </div>
+
+        <div class="info-box">
+          <div class="code-box">
+            <pre>
+attempts = 0
+
+while attempts < 3:
+
+    password = input(
+        "Enter password: "
+    )
+
+    if password == "python":
+
+        break
+
+    attempts += 1
+
+else:
+
+    print("Account locked")
+</pre
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPARISON -->
+
+    <section id="else-summary">
+      <div class="container">
+        <div class="section-title">
+          <h2>Important Rule</h2>
+        </div>
+
+        <div class="info-box">
+          <table style="width: 100%; border-collapse: collapse">
+            <tr style="background: #eff6ff">
+              <th style="padding: 15px">Situation</th>
+
+              <th style="padding: 15px">Does else execute?</th>
+            </tr>
+
+            <tr>
+              <td style="padding: 15px; border-top: 1px solid #ddd">
+                Loop completed normally
+              </td>
+
+              <td style="padding: 15px; border-top: 1px solid #ddd">Yes</td>
+            </tr>
+
+            <tr>
+              <td style="padding: 15px; border-top: 1px solid #ddd">
+                Loop stopped using break
+              </td>
+
+              <td style="padding: 15px; border-top: 1px solid #ddd">No</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRACTICE QUESTIONS -->
+
+    <section id="for-else-practice">
+      <div class="container">
+        <div class="section-title">
+          <h2>Practice Questions</h2>
+        </div>
+
+        <div class="info-box">
+          <ol style="padding-left: 20px">
+            <li>Search for the number 50 in a list.</li>
+
+            <li>Check whether a string contains the letter "z".</li>
+
+            <li>Allow the user three login attempts.</li>
+
+            <li>Search for an even number in a list.</li>
+
+            <li>Check whether a list contains a negative number.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+    <!-- NESTED LOOPS -->
+
+    <section id="nested-loops">
+      <div class="container">
+        <div class="section-title">
+          <h2>Nested Loops</h2>
+
+          <p>
+            A nested loop is simply a loop inside another loop. The outer loop
+            controls the rows, while the inner loop controls the columns.
+          </p>
+        </div>
+
+        <div class="info-box">
+          <div class="code-box">
+            <pre>
+for i in range(3):
+
+    for j in range(3):
+
+        print(i, j)
+</pre
+            >
+          </div>
+
+          <div class="note">Total iterations = 3 × 3 = 9</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PATTERN STRATEGY -->
+
+    <section>
+      <div class="container">
+        <div class="section-title">
+          <h2>Pattern Solving Strategy</h2>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <h3>Step 1</h3>
+
+            <p>Count the number of rows.</p>
+          </div>
+
+          <div class="card">
+            <h3>Step 2</h3>
+
+            <p>Count the number of columns in each row.</p>
+          </div>
+
+          <div class="card">
+            <h3>Step 3</h3>
+
+            <p>Find the relationship between rows and columns.</p>
+          </div>
+
+          <div class="card">
+            <h3>Step 4</h3>
+
+            <p>Convert the relationship into code.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT TRIANGLE -->
+
+    <section id="triangle">
+      <div class="container">
+        <div class="section-title">
+          <h2>Right Triangle Pattern</h2>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <div class="code-box">
+              <pre>
+for i in range(1, 6):
+
+    print("*" * i)
+</pre
+              >
+            </div>
+          </div>
+
+          <div class="card">
+            <pre>
+*
+**
+***
+****
+*****
+</pre
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INVERTED TRIANGLE -->
+
+    <section>
+      <div class="container">
+        <div class="section-title">
+          <h2>Inverted Triangle Pattern</h2>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <div class="code-box">
+              <pre>
+n = 5
+
+for i in range(n, 0, -1):
+
+    print("*" * i)
+</pre
+              >
+            </div>
+          </div>
+
+          <div class="card">
+            <pre>
+*****
+****
+***
+**
+*
+</pre
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NUMBER TRIANGLE -->
+
+    <section>
+      <div class="container">
+        <div class="section-title">
+          <h2>Number Triangle</h2>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <div class="code-box">
+              <pre>
+for i in range(1, 6):
+
+    for j in range(1, i + 1):
+
+        print(j, end=" ")
+
+    print()
+</pre
+              >
+            </div>
+          </div>
+
+          <div class="card">
+            <pre>
+1
+1 2
+1 2 3
+1 2 3 4
+1 2 3 4 5
+</pre
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PYRAMID -->
+
+    <section>
+      <div class="container">
+        <div class="section-title">
+          <h2>Pyramid Pattern</h2>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <div class="code-box">
+              <pre>
+n = 5
+
+for i in range(1, n + 1):
+
+    spaces = " " * (n - i)
+
+    stars = "*" * (2 * i - 1)
+
+    print(spaces + stars)
+</pre
+              >
+            </div>
+          </div>
+
+          <div class="card">
+            <pre>
+    *
+   ***
+  *****
+ *******
+*********
+</pre
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAMOND -->
+
+    <section>
+      <div class="container">
+        <div class="section-title">
+          <h2>Diamond Pattern</h2>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <div class="code-box">
+              <pre>
+n = 5
+
+for i in range(1, n + 1):
+
+    print(
+        " " * (n - i) +
+        "*" * (2 * i - 1)
+    )
+
+for i in range(n - 1, 0, -1):
+
+    print(
+        " " * (n - i) +
+        "*" * (2 * i - 1)
+    )
+</pre
+              >
+            </div>
+          </div>
+
+          <div class="card">
+            <pre>
+    *
+   ***
+  *****
+ *******
+*********
+ *******
+  *****
+   ***
+    *
+</pre
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PATTERN FORMULAS -->
+
+    <section>
+      <div class="container">
+        <div class="section-title">
+          <h2>Pattern Formula Reference</h2>
+        </div>
+
+        <div class="info-box">
+          <table style="width: 100%; border-collapse: collapse">
+            <tr style="background: #eff6ff">
+              <th style="padding: 15px">Pattern</th>
+
+              <th style="padding: 15px">Formula</th>
+            </tr>
+
+            <tr>
+              <td style="padding: 15px; border-top: 1px solid #ddd">
+                Triangle
+              </td>
+
+              <td style="padding: 15px; border-top: 1px solid #ddd">
+                Stars = i
+              </td>
+            </tr>
+
+            <tr>
+              <td style="padding: 15px; border-top: 1px solid #ddd">
+                Inverted Triangle
+              </td>
+
+              <td style="padding: 15px; border-top: 1px solid #ddd">
+                Stars = n - i + 1
+              </td>
+            </tr>
+
+            <tr>
+              <td style="padding: 15px; border-top: 1px solid #ddd">Pyramid</td>
+
+              <td style="padding: 15px; border-top: 1px solid #ddd">
+                Stars = 2 × i - 1
+              </td>
+            </tr>
+
+            <tr>
+              <td style="padding: 15px; border-top: 1px solid #ddd">Diamond</td>
+
+              <td style="padding: 15px; border-top: 1px solid #ddd">
+                Upper + Lower Pyramid
+              </td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </section>
+    <!-- CHEAT SHEET -->
+
+    <section id="cheat-sheet">
+      <div class="container">
+        <div class="section-title">
+          <h2>Python Loops Cheat Sheet</h2>
+        </div>
+
+        <div class="info-box">
+          <div class="code-box">
+            <pre>
+for item in iterable:
+
+    ...
+
+while condition:
+
+    ...
+
+break
+
+continue
+
+pass
+
+range(stop)
+
+range(start, stop)
+
+range(start, stop, step)
+
+for item in iterable:
+
+    ...
+
+else:
+
+    ...
+
+while condition:
+
+    ...
+
+else:
+
+    ...
+</pre
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUMMARY -->
+
+    <section id="summary">
+      <div class="container">
+        <div class="section-title">
+          <h2>Summary</h2>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <h3>For Loop</h3>
+
+            <p>Used when the number of iterations is known.</p>
+          </div>
+
+          <div class="card">
+            <h3>While Loop</h3>
+
+            <p>Used when repetition depends on a condition.</p>
+          </div>
+
+          <div class="card">
+            <h3>Nested Loops</h3>
+
+            <p>Used for matrices and pattern problems.</p>
+          </div>
+
+          <div class="card">
+            <h3>Control Statements</h3>
+
+            <p>break, continue and pass modify loop execution.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+
+    <!-- QUIZ -->
+
+    <section id="quiz">
+      <div class="container">
+        <div class="section-title">
+          <h2>Loops Assessment</h2>
+
+          <p>
+            Answer all questions and click the submit button to calculate your
+            score.
+          </p>
+        </div>
+
+        <div class="info-box">
+          <form id="quizForm">
+            <!-- Question 1 -->
+
+            <div class="question">
+              <h3>
+                1. Which loop is preferred when the number of iterations is
+                known?
+              </h3>
+
+              <label><input type="radio" name="q1" value="1" /> for loop</label
+              ><br />
+
+              <label
+                ><input type="radio" name="q1" value="0" /> while loop</label
+              >
+            </div>
+
+            <br />
+
+            <!-- Question 2 -->
+
+            <div class="question">
+              <h3>2. What is the output of range(5)?</h3>
+
+              <label><input type="radio" name="q2" value="1" /> 0 1 2 3 4</label
+              ><br />
+
+              <label><input type="radio" name="q2" value="0" /> 1 2 3 4 5</label
+              ><br />
+
+              <label
+                ><input type="radio" name="q2" value="0" /> 0 1 2 3 4 5</label
+              >
+            </div>
+
+            <br />
+
+            <!-- Question 3 -->
+
+            <div class="question">
+              <h3>3. Which statement exits the loop immediately?</h3>
+
+              <label><input type="radio" name="q3" value="0" /> continue</label
+              ><br />
+
+              <label><input type="radio" name="q3" value="1" /> break</label
+              ><br />
+
+              <label><input type="radio" name="q3" value="0" /> pass</label>
+            </div>
+
+            <br />
+
+            <!-- Question 4 -->
+
+            <div class="question">
+              <h3>4. Which statement skips the current iteration?</h3>
+
+              <label><input type="radio" name="q4" value="0" /> break</label
+              ><br />
+
+              <label><input type="radio" name="q4" value="1" /> continue</label
+              ><br />
+
+              <label><input type="radio" name="q4" value="0" /> pass</label>
+            </div>
+
+            <br />
+
+            <!-- Question 5 -->
+
+            <div class="question">
+              <h3>
+                5. Which loop is best when the number of iterations is unknown?
+              </h3>
+
+              <label><input type="radio" name="q5" value="0" /> for loop</label
+              ><br />
+
+              <label
+                ><input type="radio" name="q5" value="1" /> while loop</label
+              >
+            </div>
+
+            <br />
+
+            <!-- Question 6 -->
+
+            <div class="question">
+              <h3>6. What is the output of range(2, 7)?</h3>
+
+              <label
+                ><input type="radio" name="q6" value="0" /> 2 3 4 5 6 7</label
+              ><br />
+
+              <label><input type="radio" name="q6" value="1" /> 2 3 4 5 6</label
+              ><br />
+
+              <label
+                ><input type="radio" name="q6" value="0" /> 1 2 3 4 5 6</label
+              >
+            </div>
+
+            <br />
+
+            <!-- Question 7 -->
+
+            <div class="question">
+              <h3>
+                7. Which statement does nothing and acts as a placeholder?
+              </h3>
+
+              <label><input type="radio" name="q7" value="0" /> break</label
+              ><br />
+
+              <label><input type="radio" name="q7" value="1" /> pass</label
+              ><br />
+
+              <label><input type="radio" name="q7" value="0" /> continue</label>
+            </div>
+
+            <br />
+
+            <!-- Question 8 -->
+
+            <div class="question">
+              <h3>8. What is the output of range(10, 0, -2)?</h3>
+
+              <label
+                ><input type="radio" name="q8" value="1" /> 10 8 6 4 2</label
+              ><br />
+
+              <label
+                ><input type="radio" name="q8" value="0" /> 10 9 8 7 6</label
+              ><br />
+
+              <label
+                ><input type="radio" name="q8" value="0" /> 0 2 4 6 8</label
+              >
+            </div>
+
+            <br />
+
+            <!-- Question 9 -->
+
+            <div class="question">
+              <h3>9. When does the else block of a for loop execute?</h3>
+
+              <label
+                ><input type="radio" name="q9" value="1" /> When the loop
+                completes without break</label
+              ><br />
+
+              <label
+                ><input type="radio" name="q9" value="0" /> Every time</label
+              ><br />
+
+              <label
+                ><input type="radio" name="q9" value="0" /> Only when break
+                executes</label
+              >
+            </div>
+
+            <br />
+
+            <!-- Question 10 -->
+
+            <div class="question">
+              <h3>10. What is a nested loop?</h3>
+
+              <label
+                ><input type="radio" name="q10" value="1" /> A loop inside
+                another loop</label
+              ><br />
+
+              <label
+                ><input type="radio" name="q10" value="0" /> A loop with an else
+                block</label
+              ><br />
+
+              <label
+                ><input type="radio" name="q10" value="0" /> An infinite
+                loop</label
+              >
+            </div>
+
+            <br /><br />
+
+            <button type="button" id="submitQuiz">Submit Quiz</button>
+          </form>
+
+          <div id="result" style="margin-top: 30px"></div>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      const submitButton = document.getElementById("submitQuiz");
+      submitButton.addEventListener("click", () => {
+        let score = 0;
+        const totalQuestions = 10;
+        for (let i = 1; i <= totalQuestions; i++) {
+          const answer = document.querySelector(`input[name="q${i}"]:checked`);
+          if (answer) {
+            score += Number(answer.value);
+          }
+        }
+        const percentage = (score / totalQuestions) * 100;
+        let message = "";
+        if (percentage >= 90) {
+          message = "Excellent work!";
+        } else if (percentage >= 70) {
+          message = "Good job! Keep practicing.";
+        } else if (percentage >= 50) {
+          message = "You are improving. Practice more.";
+        } else {
+          message = "Revise the concepts and try again.";
+        }
+
+        document.getElementById("result").innerHTML = `
+            <h2>Your Score: ${score} / ${totalQuestions}</h2>
+            <h3>Percentage: ${percentage}%</h3>
+            <p>${message}</p>
+        `;
+      });
+    </script>
+
+    <!-- ASSIGNMENTS -->
+
+    <section id="assignments">
+      <div class="container">
+        <div class="section-title">
+          <h2>Assignments</h2>
+        </div>
+
+        <div class="info-box">
+          <ol style="padding-left: 20px">
+            <li>Create a multiplication table generator.</li>
+
+            <li>Print all prime numbers between 1 and 100.</li>
+
+            <li>Create a number guessing game.</li>
+
+            <li>Print the Fibonacci sequence.</li>
+
+            <li>Create a menu-driven calculator using loops.</li>
+
+            <li>Create a star pyramid of any size.</li>
+
+            <li>Search for an element in a list using for-else.</li>
+
+            <li>Create a login system with three attempts.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer
+      style="
+        background: #0f172a;
+        color: white;
+        padding: 40px;
+        text-align: center;
+      "
+    >
+      <h3>Python Loops</h3>
+
+      <p>
+        Practice consistently. The more loops you write, the easier problem
+        solving becomes.
+      </p>
+    </footer>
+  </body>
+</html>
